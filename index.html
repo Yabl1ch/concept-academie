@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academie Clinic — клиника эстетической и лазерной косметологии в Самаре</title>
+  <meta name="description" content="Academie Clinic в Самаре, ул. Ленинская, 285. Аппаратная и инъекционная косметология, дерматология, трихология. Прайс-лист и подбор плана визита онлайн.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23221D1A'/%3E%3Cpath d='M16 6l6.5 19h-2.8l-1.5-4.7h-4.4L12.3 25H9.5L16 6zm1.4 11.8L16 12.6l-1.4 5.2h2.8z' fill='%23FAF7F2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar__inner">
+      <a class="brand" href="#opening" aria-label="Academie Clinic, наверх">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3L4.5 21"></path>
+            <path d="M12 3l7.5 18"></path>
+            <path d="M7.5 14.5h9"></path>
+          </svg>
+        </span>
+        <span class="brand__name">Academie</span>
+        <span class="brand__city">Самара</span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a class="nav__link" href="#methods">Направления</a>
+        <a class="nav__link" href="#ledger">Прайс и план</a>
+        <a class="nav__link" href="#team">Врачи</a>
+        <a class="nav__link" href="#results">Результаты</a>
+        <a class="nav__link" href="#visit">Контакты</a>
+      </nav>
+
+      <div class="topbar__actions">
+        <a class="topbar__phone" href="tel:+78463796811">+7 (846) 379-68-11</a>
+        <button class="plan-chip" id="headerPlanBtn" type="button" aria-label="Перейти к плану визита">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+            <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+            <path d="M9 14l2 2 4-4"></path>
+          </svg>
+          <span class="plan-chip__label">План</span>
+          <span class="plan-chip__count" id="planChipCount">0</span>
+        </button>
+        <button class="menu-btn" id="menuOpenBtn" type="button" aria-label="Открыть меню">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16"></path>
+            <path d="M4 12h16"></path>
+            <path d="M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer" id="navDrawer" aria-hidden="true">
+    <div class="drawer__backdrop" id="navBackdrop"></div>
+    <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Навигация">
+      <div>
+        <div class="drawer__head">
+          <span class="brand__name">Academie</span>
+          <button class="drawer__close" id="menuCloseBtn" type="button" aria-label="Закрыть меню">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="drawer__links">
+          <a class="drawer__link" href="#methods">Направления</a>
+          <a class="drawer__link" href="#ledger">Прайс и план</a>
+          <a class="drawer__link" href="#team">Врачи</a>
+          <a class="drawer__link" href="#results">Результаты</a>
+          <a class="drawer__link" href="#visit">Контакты</a>
+        </div>
+      </div>
+      <div class="drawer__meta">
+        <strong>Самара, Ленинская ул., 285</strong>
+        <span>Ежедневно 09:00–21:00</span>
+        <a href="tel:+78463796811">+7 (846) 379-68-11</a>
+        <a href="mailto:academieclinic@yandex.ru">academieclinic@yandex.ru</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="opening" id="opening">
+      <div class="shell opening__grid">
+        <div class="reveal-block">
+          <div class="opening__kicker">
+            <span>Самара · Ленинская, 285</span>
+            <span>Лицензия Л041-01184-63/00336184</span>
+          </div>
+          <h1 class="opening__title">Эстетическая медицина с точным расчётом</h1>
+          <p class="opening__lead">
+            Клиника врачебной косметологии и дерматологии под руководством Татьяны Зуйковой. Аппаратные протоколы, инъекции, трихология и прозрачный прайс прямо на странице.
+          </p>
+          <div class="opening__actions">
+            <a class="btn btn--primary" href="#ledger">Собрать план визита</a>
+            <button class="btn btn--ghost" type="button" data-book-subject="Первичная консультация врача-косметолога">Запись к врачу</button>
+          </div>
+          <div class="opening__facts">
+            <div>
+              <span class="opening__fact-val">14</span>
+              <span class="opening__fact-lbl">специалистов в команде</span>
+            </div>
+            <div>
+              <span class="opening__fact-val">29 лет</span>
+              <span class="opening__fact-lbl">стаж главного врача</span>
+            </div>
+            <div>
+              <span class="opening__fact-val">09–21</span>
+              <span class="opening__fact-lbl">приём без выходных</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="opening__media reveal-block">
+          <figure class="opening__frame">
+            <img class="opening__img" src="assets/img/clinic-space.jpg" alt="Интерьер и атмосфера клиники Academie Clinic в Самаре" width="1600" height="1132" fetchpriority="high">
+            <figcaption class="opening__caption">
+              <span>ООО «Академи Клиник» · офис 4</span>
+              <span class="opening__caption-mono">443001</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="methods" id="methods">
+      <div class="shell">
+        <div class="section-head reveal-block">
+          <div>
+            <p class="eyebrow">Клинические направления</p>
+            <h2 class="section-title">Методики с понятным протоколом</h2>
+          </div>
+          <p class="section-note">
+            Каждое назначение начинается с очной диагностики у врача. В работе используются зарегистрированные аппаратные системы и сертифицированные препараты.
+          </p>
+        </div>
+
+        <div class="methods__grid reveal-block">
+          <article class="method-card method-card--wide">
+            <div class="method-card__media">
+              <img class="method-card__img" src="assets/img/proc-cleaning.jpg" alt="Врачебная чистка и уход за кожей лица в кабинете косметолога" width="1280" height="856" loading="lazy">
+            </div>
+            <div class="method-card__body">
+              <span class="method-card__tag">Аппаратная и терапевтическая база</span>
+              <h3 class="method-card__title">Диагностика, чистки, фототерапия M-22</h3>
+              <p class="method-card__text">
+                Коррекция сосудов, пигментации и постакне, дерматологическая чистка, фотобиомодуляция и восстановление барьера кожи по показаниям.
+              </p>
+            </div>
+          </article>
+
+          <article class="method-card">
+            <div class="method-card__media">
+              <img class="method-card__img" src="assets/img/proc-rf.jpg" alt="Игольчатый RF-лифтинг в клинике" width="853" height="853" loading="lazy">
+            </div>
+            <div class="method-card__body">
+              <span class="method-card__tag">Плотность и рельеф</span>
+              <h3 class="method-card__title">Игольчатый RF и SMAS</h3>
+              <p class="method-card__text">
+                Фракционная радиочастотная терапия INUS, EXION и ультразвуковой лифтинг для лица, шеи, зоны вокруг глаз и тела.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="method-card__row reveal-block">
+          <article class="method-mini">
+            <img class="method-mini__img" src="assets/img/proc-smas.jpg" alt="Ультразвуковой лифтинг лица" width="853" height="853" loading="lazy">
+            <div class="method-mini__body">
+              <h3 class="method-mini__title">Инъекции</h3>
+              <p class="method-mini__text">Биоревитализация Bellarti и Revi, контурная пластика, нитевые методики и плазмотерапия.</p>
+            </div>
+          </article>
+          <article class="method-mini">
+            <img class="method-mini__img" src="assets/img/proc-plasma.jpg" alt="Процедуры для качества кожи" width="853" height="1280" loading="lazy">
+            <div class="method-mini__body">
+              <h3 class="method-mini__title">Дерматология и трихология</h3>
+              <p class="method-mini__text">Приём дерматовенеролога и трихолога с трихоскопией, криотерапия, лазерное лечение акне.</p>
+            </div>
+          </article>
+          <article class="method-mini">
+            <img class="method-mini__img" src="assets/img/proc-body.jpg" alt="Коррекция контуров тела" width="853" height="1280" loading="lazy">
+            <div class="method-mini__body">
+              <h3 class="method-mini__title">Коррекция фигуры</h3>
+              <p class="method-mini__text">Аппаратные программы по телу, плазменная терапия NeoGen и удаление татуировок.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="ledger" id="ledger">
+      <div class="shell">
+        <div class="section-head reveal-block">
+          <div>
+            <p class="eyebrow">Официальный прайс</p>
+            <h2 class="section-title">Каталог процедур и план визита</h2>
+          </div>
+          <p class="section-note">
+            Выберите позиции из актуального прайса Academie Clinic, чтобы заранее оценить бюджет приёма и передать список администратору.
+          </p>
+        </div>
+
+        <div class="ledger__layout">
+          <div>
+            <div class="ledger__controls">
+              <div class="search-box">
+                <svg class="search-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="M20 20l-3.5-3.5"></path>
+                </svg>
+                <label class="sr-only" for="catalogSearch">Поиск по процедуре или коду</label>
+                <input class="search-box__input" id="catalogSearch" type="search" placeholder="Найти процедуру: М-22, чистка, INUS, Bellarti, код..." autocomplete="off">
+                <button class="search-box__clear" id="clearSearchBtn" type="button" hidden aria-label="Очистить поиск">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                    <path d="M18 6L6 18M6 6l12 12"></path>
+                  </svg>
+                </button>
+              </div>
+              <div class="filter-strip" id="filterStrip" role="group" aria-label="Фильтр по направлениям"></div>
+            </div>
+
+            <div class="ledger__meta">
+              <span id="resultCount">Позиций: 0</span>
+              <span>Коды приведены по номенклатуре медуслуг</span>
+            </div>
+
+            <div class="price-list" id="priceList"></div>
+            <button class="btn btn--ghost ledger__more" id="showMoreBtn" type="button" hidden>Показать еще</button>
+          </div>
+
+          <aside class="planner" id="visit-planner" aria-label="План визита">
+            <h3 class="planner__title">План визита</h3>
+            <p class="planner__hint">Добавляйте услуги из списка слева — сумма пересчитается автоматически.</p>
+
+            <div class="planner__empty-state" id="plannerEmpty">
+              Пока ничего не выбрано. Начните с консультации врача или нужной процедуры.
+            </div>
+            <ul class="planner__items" id="plannerItems"></ul>
+
+            <div class="planner__total">
+              <span class="planner__total-label">Ориентировочно</span>
+              <span class="planner__total-val" id="plannerTotal">0 ₽</span>
+            </div>
+
+            <div class="planner__actions">
+              <button class="btn btn--accent" id="plannerBookBtn" type="button">Записаться с этим планом</button>
+              <button class="planner__reset" id="plannerResetBtn" type="button" hidden>Очистить список</button>
+            </div>
+            <p class="planner__note">
+              Окончательный объём процедур и сочетаемость методик определяет врач на очном приёме.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="founder" id="founder">
+      <div class="shell founder__grid">
+        <figure class="founder__photo reveal-block">
+          <img class="founder__img" src="assets/img/hero-founder.jpg" alt="Татьяна Николаевна Зуйкова, главный врач Academie Clinic" width="585" height="878" loading="lazy">
+        </figure>
+        <div class="reveal-block">
+          <p class="eyebrow">Главный врач</p>
+          <blockquote class="founder__quote">
+            «Клиника совмещает высокотехнологичные методики, новейшее оборудование, премиальные препараты и руки опытных врачей — без спешки и случайных назначений».
+          </blockquote>
+          <cite class="founder__cite">
+            <span class="founder__name">Зуйкова Татьяна Николаевна</span>
+            <span class="founder__role">Главный врач, врач-косметолог · стаж 29 лет · приём 5 000 ₽</span>
+          </cite>
+        </div>
+      </div>
+    </section>
+
+    <section class="team" id="team">
+      <div class="shell">
+        <div class="section-head reveal-block">
+          <div>
+            <p class="eyebrow">Специалисты</p>
+            <h2 class="section-title">Врачи с медицинским образованием</h2>
+          </div>
+          <p class="section-note">
+            Данные о стаже, специализации и оценках пациентов взяты из карточек врачей на academieclinic.ru.
+          </p>
+        </div>
+
+        <div class="team__grid reveal-block">
+          <article class="doc-card">
+            <img class="doc-card__img" src="assets/img/hero-founder.jpg" alt="Зуйкова Татьяна Николаевна" width="585" height="878" loading="lazy">
+            <div class="doc-card__body">
+              <div class="doc-card__meta"><span>Стаж 29 лет</span><span>5.0 (118 отзывов)</span></div>
+              <h3 class="doc-card__name">Зуйкова Татьяна Николаевна</h3>
+              <p class="doc-card__role">Главный врач, врач-косметолог</p>
+              <div class="doc-card__foot">
+                <span>Приём 5 000 ₽</span>
+                <button class="doc-card__book" type="button" data-book-subject="Запись к Зуйковой Татьяне Николаевне">Запись</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="doc-card">
+            <img class="doc-card__img" src="assets/img/doc-02.jpg" alt="Борцова Анна Николаевна" width="667" height="953" loading="lazy">
+            <div class="doc-card__body">
+              <div class="doc-card__meta"><span>Стаж 15 лет</span><span>5.0 (26 отзывов)</span></div>
+              <h3 class="doc-card__name">Борцова Анна Николаевна</h3>
+              <p class="doc-card__role">Врач-косметолог</p>
+              <div class="doc-card__foot">
+                <span>Очная консультация</span>
+                <button class="doc-card__book" type="button" data-book-subject="Запись к Борцовой Анне Николаевне">Запись</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="doc-card">
+            <img class="doc-card__img" src="assets/img/doc-03.jpg" alt="Назимова Карина Ринатовна" width="750" height="922" loading="lazy">
+            <div class="doc-card__body">
+              <div class="doc-card__meta"><span>Стаж 15 лет</span><span>5.0 (119 отзывов)</span></div>
+              <h3 class="doc-card__name">Назимова Карина Ринатовна</h3>
+              <p class="doc-card__role">Врач-косметолог</p>
+              <div class="doc-card__foot">
+                <span>Очная консультация</span>
+                <button class="doc-card__book" type="button" data-book-subject="Запись к Назимовой Карине Ринатовне">Запись</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="doc-card">
+            <img class="doc-card__img" src="assets/img/doc-04.jpg" alt="Чирочкина Елена Евгеньевна" width="667" height="760" loading="lazy">
+            <div class="doc-card__body">
+              <div class="doc-card__meta"><span>Стаж 29 лет</span><span>5.0 (78 отзывов)</span></div>
+              <h3 class="doc-card__name">Чирочкина Елена Евгеньевна</h3>
+              <p class="doc-card__role">Врач-косметолог</p>
+              <div class="doc-card__foot">
+                <span>Очная консультация</span>
+                <button class="doc-card__book" type="button" data-book-subject="Запись к Чирочкиной Елене Евгеньевне">Запись</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="doc-card">
+            <img class="doc-card__img" src="assets/img/doc-05.jpg" alt="Терская Светлана Николаевна" width="667" height="820" loading="lazy">
+            <div class="doc-card__body">
+              <div class="doc-card__meta"><span>Стаж 32 года</span><span>5.0 (133 отзыва)</span></div>
+              <h3 class="doc-card__name">Терская Светлана Николаевна</h3>
+              <p class="doc-card__role">Врач-косметолог, врач-трихолог</p>
+              <div class="doc-card__foot">
+                <span>Очная консультация</span>
+                <button class="doc-card__book" type="button" data-book-subject="Запись к Терской Светлане Николаевне">Запись</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="doc-card">
+            <img class="doc-card__img" src="assets/img/doc-06.jpg" alt="Яковенко Ольга Анатольевна" width="825" height="997" loading="lazy">
+            <div class="doc-card__body">
+              <div class="doc-card__meta"><span>Стаж 23 года</span><span>5.0 (120 отзывов)</span></div>
+              <h3 class="doc-card__name">Яковенко Ольга Анатольевна</h3>
+              <p class="doc-card__role">Врач-косметолог</p>
+              <div class="doc-card__foot">
+                <span>Очная консультация</span>
+                <button class="doc-card__book" type="button" data-book-subject="Запись к Яковенко Ольге Анатольевне">Запись</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="results" id="results">
+      <div class="shell">
+        <div class="section-head reveal-block">
+          <div>
+            <p class="eyebrow">Практика клиники</p>
+            <h2 class="section-title">Реальные кейсы врачей</h2>
+          </div>
+          <p class="section-note">
+            Фотографии работ специалистов Academie Clinic из раздела результатов до и после.
+          </p>
+        </div>
+
+        <div class="results__grid reveal-block">
+          <figure class="result-frame">
+            <img class="result-frame__img" src="assets/img/result-01.jpg" alt="Клинический результат процедуры врача Зуйковой" width="887" height="1280" loading="lazy">
+            <figcaption class="result-frame__cap">Случай из практики · Зуйкова Т.Н.</figcaption>
+          </figure>
+          <figure class="result-frame">
+            <img class="result-frame__img" src="assets/img/result-02.jpg" alt="Клинический результат процедуры врача Кабановой" width="1024" height="1280" loading="lazy">
+            <figcaption class="result-frame__cap">Случай из практики · Кабанова М.В.</figcaption>
+          </figure>
+          <figure class="result-frame">
+            <img class="result-frame__img" src="assets/img/result-03.jpg" alt="Клинический результат процедуры врача Назимовой" width="814" height="1207" loading="lazy">
+            <figcaption class="result-frame__cap">Случай из практики · Назимова К.Р.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit" id="visit">
+      <div class="shell visit__grid">
+        <div class="reveal-block">
+          <p class="eyebrow">Контакты и режим</p>
+          <h2 class="section-title">Приём на Ленинской, 285</h2>
+          <p class="section-note">
+            Клиника работает ежедневно без выходных. Уточнить наличие окон, состав протокола или стоимость абонемента можно по телефону и почте.
+          </p>
+          <div class="visit__list">
+            <div>
+              <span class="visit__label">Адрес</span>
+              <span class="visit__value">443001, Россия, Самара, Ленинская улица, 285, офис 4</span>
+            </div>
+            <div>
+              <span class="visit__label">Телефон</span>
+              <a class="visit__value" href="tel:+78463796811">+7 (846) 379-68-11</a>
+            </div>
+            <div>
+              <span class="visit__label">Электронная почта</span>
+              <a class="visit__value" href="mailto:academieclinic@yandex.ru">academieclinic@yandex.ru</a>
+            </div>
+            <div>
+              <span class="visit__label">График</span>
+              <span class="visit__value">ПН–ВС, 09:00–21:00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card reveal-block">
+          <h3 class="form-card__title">Обратный звонок</h3>
+          <p class="form-card__sub">Оставьте контакты — администратор перезвонит в рабочие часы и подберёт время приёма.</p>
+          <form id="visitForm" action="mailto:academieclinic@yandex.ru" method="post" novalidate>
+            <div class="field">
+              <label class="field__label" for="visitName">Имя</label>
+              <input class="field__input" id="visitName" name="name" type="text" placeholder="Как к вам обращаться">
+            </div>
+            <div class="field">
+              <label class="field__label" for="visitPhone">Телефон</label>
+              <input class="field__input" id="visitPhone" name="phone" type="tel" required placeholder="+7 (846) ...">
+            </div>
+            <div class="field">
+              <label class="field__label" for="visitNote">Комментарий</label>
+              <textarea class="field__textarea" id="visitNote" name="note" placeholder="Услуга, врач или удобное время визита"></textarea>
+            </div>
+            <button class="btn btn--primary" type="submit">Отправить запрос</button>
+            <p class="form-card__status" id="visitFormStatus" role="status" aria-live="polite"></p>
+            <p class="form-card__consent">
+              Оператор ПДн: ООО «АКАДЕМИ КЛИНИК» (ИНН 6317138626, ОГРН 1196313053815). Концепт редизайна — отправка формы работает локально.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell">
+      <div class="footer__grid">
+        <div>
+          <p class="footer__brand">Academie Clinic</p>
+          <p class="footer__text">
+            ООО «АКАДЕМИ КЛИНИК»<br>
+            ИНН 6317138626 · ОГРН 1196313053815<br>
+            Мед. лицензия Л041-01184-63/00336184 от 14.11.2019
+          </p>
+        </div>
+        <div>
+          <p class="footer__heading">Разделы</p>
+          <ul class="footer__links">
+            <li><a class="footer__link" href="#methods">Направления</a></li>
+            <li><a class="footer__link" href="#ledger">Прайс и план визита</a></li>
+            <li><a class="footer__link" href="#team">Врачи клиники</a></li>
+            <li><a class="footer__link" href="#results">Результаты</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer__heading">Связь</p>
+          <ul class="footer__links">
+            <li><a class="footer__link" href="tel:+78463796811">+7 (846) 379-68-11</a></li>
+            <li><a class="footer__link" href="mailto:academieclinic@yandex.ru">academieclinic@yandex.ru</a></li>
+            <li><a class="footer__link" href="https://academieclinic.ru/" target="_blank" rel="noopener noreferrer">academieclinic.ru</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 Academie Clinic, Самара</span>
+        <span>Демо-концепт редизайна на реальных данных сайта</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" id="bookingModal" aria-hidden="true">
+    <div class="modal__backdrop" id="modalBackdrop"></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal__head">
+        <h3 class="modal__title" id="modalTitle">Заявка на приём</h3>
+        <button class="modal__close" id="modalCloseBtn" type="button" aria-label="Закрыть окно">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <form id="modalForm" action="mailto:academieclinic@yandex.ru" method="post" novalidate>
+        <div class="field">
+          <label class="field__label" for="modalName">Имя</label>
+          <input class="field__input" id="modalName" name="name" type="text" placeholder="Ваше имя">
+        </div>
+        <div class="field">
+          <label class="field__label" for="modalPhone">Телефон</label>
+          <input class="field__input" id="modalPhone" name="phone" type="tel" required placeholder="+7 (846) ...">
+        </div>
+        <div class="field">
+          <label class="field__label" for="modalSummary">Выбранные процедуры / повод обращения</label>
+          <textarea class="field__textarea" id="modalSummary" name="summary"></textarea>
+        </div>
+        <button class="btn btn--accent" type="submit">Подтвердить запрос</button>
+        <p class="form-card__status" id="modalStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/js/vendor/lenis.min.js" defer></script>
+  <script src="assets/js/catalog-data.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

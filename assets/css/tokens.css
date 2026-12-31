@@ -1,0 +1,28 @@
+:root {
+  --alabaster: #faf7f2;
+  --linen: #f4eee5;
+  --sand: #efe8de;
+  --parchment: #e7ddd0;
+  --rule: #dfd5c8;
+  --rule-strong: #c9baa8;
+
+  --espresso: #221d1a;
+  --espresso-deep: #181412;
+  --ink-body: #3d3530;
+  --ink-soft: #5c524b;
+  --ink-muted: #766a61;
+
+  --terracotta: #9f6b56;
+  --terracotta-deep: #80523f;
+  --terracotta-tint: #f1e5de;
+  --olive-note: #5a6354;
+
+  --font-display: "Cormorant Garamond", "Georgia", "Times New Roman", serif;
+  --font-body: "Golos Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Consolas", ui-monospace, monospace;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --container-max: 1240px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --header-h: 72px;
+}
