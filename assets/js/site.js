@@ -3,7 +3,41 @@
   const catalog = Array.isArray(window.ACADEMIE_CATALOG) ? window.ACADEMIE_CATALOG : [];
 
   const formatPrice = (value) =>
-    new Intl.NumberFormat("ru-RU").format(value) + "\u00a0₽";
+    new Intl.NumberFormat("ru-RU").format(Math.round(value)) + "\u00a0₽";
+
+  let displayPlannerTotal = 0;
+  let plannerRafId = null;
+
+  function animatePlannerTotal(el, targetValue) {
+    if (!el) return;
+    if (plannerRafId !== null) {
+      window.cancelAnimationFrame(plannerRafId);
+      plannerRafId = null;
+    }
+    const startValue = displayPlannerTotal;
+    if (prefersReduced || startValue === targetValue) {
+      displayPlannerTotal = targetValue;
+      el.textContent = formatPrice(targetValue);
+      return;
+    }
+    const duration = 380;
+    const startTime = performance.now();
+    const step = (now) => {
+      const t = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const val = Math.round(startValue + (targetValue - startValue) * eased);
+      displayPlannerTotal = val;
+      el.textContent = formatPrice(val);
+      if (t < 1) {
+        plannerRafId = window.requestAnimationFrame(step);
+      } else {
+        displayPlannerTotal = targetValue;
+        el.textContent = formatPrice(targetValue);
+        plannerRafId = null;
+      }
+    };
+    plannerRafId = window.requestAnimationFrame(step);
+  }
 
   // Smooth scroll via local Lenis
   let lenis = null;
@@ -131,7 +165,7 @@
         state.category = cat.slug;
         state.visibleLimit = 18;
         renderFilters();
-        renderCatalog();
+        renderCatalog(true);
       });
       filterStripEl.appendChild(btn);
     });
@@ -160,8 +194,13 @@
     renderPlanner();
   }
 
-  function renderCatalog() {
+  function renderCatalog(animate) {
     if (!priceListEl) return;
+    if (animate && !prefersReduced) {
+      priceListEl.classList.remove("price-list--switching");
+      void priceListEl.offsetWidth;
+      priceListEl.classList.add("price-list--switching");
+    }
     const filtered = getFiltered();
     if (resultCountEl) {
       resultCountEl.textContent = `Позиций: ${filtered.length}`;
@@ -240,7 +279,7 @@
     const total = items.reduce((sum, it) => sum + it.price, 0);
 
     if (plannerCountChipEl) plannerCountChipEl.textContent = String(items.length);
-    if (plannerTotalEl) plannerTotalEl.textContent = formatPrice(total);
+    if (plannerTotalEl) animatePlannerTotal(plannerTotalEl, total);
     if (plannerEmptyEl) plannerEmptyEl.hidden = items.length > 0;
     if (plannerResetBtn) plannerResetBtn.hidden = items.length === 0;
 
